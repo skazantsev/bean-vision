@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Coffee, ShoppingCart } from "lucide-react";
+import { Coffee, ShoppingCart, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -22,6 +22,12 @@ const Navbar = ({ cartCount = 0 }: NavbarProps) => {
           </Link>
           <Link to="/menu">
             <Button variant="ghost">Menu</Button>
+          </Link>
+          <Link to="/stock">
+            <Button variant="ghost" className="gap-2">
+              <Package className="h-4 w-4" />
+              Stock
+            </Button>
           </Link>
           <Link to="/cart">
             <Button variant="ghost" size="icon" className="relative">

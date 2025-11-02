@@ -8,6 +8,7 @@ export const coffeeMenu: CoffeeItem[] = [
     price: 3.50,
     category: "espresso",
     available: true,
+    gramsNeeded: 7,
   },
   {
     id: "2",
@@ -16,6 +17,7 @@ export const coffeeMenu: CoffeeItem[] = [
     price: 4.50,
     category: "espresso",
     available: true,
+    gramsNeeded: 14,
   },
   {
     id: "3",
@@ -24,6 +26,7 @@ export const coffeeMenu: CoffeeItem[] = [
     price: 4.75,
     category: "cappuccino",
     available: true,
+    gramsNeeded: 14,
   },
   {
     id: "4",
@@ -32,6 +35,7 @@ export const coffeeMenu: CoffeeItem[] = [
     price: 5.00,
     category: "latte",
     available: true,
+    gramsNeeded: 14,
   },
   {
     id: "5",
@@ -40,6 +44,7 @@ export const coffeeMenu: CoffeeItem[] = [
     price: 5.25,
     category: "latte",
     available: true,
+    gramsNeeded: 16,
   },
   {
     id: "6",
@@ -48,6 +53,7 @@ export const coffeeMenu: CoffeeItem[] = [
     price: 5.75,
     category: "specialty",
     available: true,
+    gramsNeeded: 14,
   },
   {
     id: "7",
@@ -56,6 +62,7 @@ export const coffeeMenu: CoffeeItem[] = [
     price: 5.50,
     category: "specialty",
     available: true,
+    gramsNeeded: 14,
   },
   {
     id: "8",
@@ -64,6 +71,7 @@ export const coffeeMenu: CoffeeItem[] = [
     price: 4.00,
     category: "espresso",
     available: true,
+    gramsNeeded: 14,
   },
   {
     id: "9",
@@ -72,6 +80,7 @@ export const coffeeMenu: CoffeeItem[] = [
     price: 5.25,
     category: "iced",
     available: true,
+    gramsNeeded: 14,
   },
   {
     id: "10",
@@ -80,6 +89,7 @@ export const coffeeMenu: CoffeeItem[] = [
     price: 4.75,
     category: "iced",
     available: true,
+    gramsNeeded: 20,
   },
   {
     id: "11",
@@ -88,6 +98,7 @@ export const coffeeMenu: CoffeeItem[] = [
     price: 5.75,
     category: "iced",
     available: true,
+    gramsNeeded: 14,
   },
   {
     id: "12",
@@ -96,5 +107,6 @@ export const coffeeMenu: CoffeeItem[] = [
     price: 6.00,
     category: "specialty",
     available: true,
+    gramsNeeded: 14,
   },
 ];
