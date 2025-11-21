@@ -14,7 +14,32 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      orders: {
+        Row: {
+          id: string
+          customer_name: string
+          pickup_time: string
+          total_price: number
+          items: Json
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          customer_name: string
+          pickup_time: string
+          total_price: number
+          items: Json
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          customer_name?: string
+          pickup_time?: string
+          total_price?: number
+          items?: Json
+          created_at?: string
+        }
+      }
     }
     Views: {
       [_ in never]: never

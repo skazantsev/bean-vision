@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import { useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
@@ -9,13 +9,16 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 const Cart = () => {
   const { cart, removeFromCart, updateQuantity, clearCart, getTotalPrice, getItemCount } = useCart();
+  const navigate = useNavigate();
   const [customerName, setCustomerName] = useState("");
   const [pickupTime, setPickupTime] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handlePlaceOrder = () => {
+  const handlePlaceOrder = async () => {
     if (!customerName.trim()) {
       toast.error("Please enter your name");
       return;
@@ -25,10 +28,33 @@ const Cart = () => {
       return;
     }
     
-    toast.success(`Order placed successfully! Pickup time: ${pickupTime}`);
+    setIsSubmitting(true);
+    
+    const { data, error } = await supabase
+      .from("orders")
+      .insert({
+        customer_name: customerName,
+        pickup_time: pickupTime,
+        total_price: getTotalPrice(),
+        items: cart.map(item => ({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          quantity: item.quantity
+        }))
+      })
+      .select()
+      .single();
+    
+    setIsSubmitting(false);
+    
+    if (error) {
+      toast.error("Failed to place order. Please try again.");
+      return;
+    }
+    
     clearCart();
-    setCustomerName("");
-    setPickupTime("");
+    navigate(`/order/${data.id}`);
   };
 
   if (cart.length === 0) {
@@ -143,8 +169,8 @@ const Cart = () => {
                 </div>
               </CardContent>
               <CardFooter>
-                <Button className="w-full" size="lg" onClick={handlePlaceOrder}>
-                  Place Pre-Order
+                <Button className="w-full" size="lg" onClick={handlePlaceOrder} disabled={isSubmitting}>
+                  {isSubmitting ? "Placing Order..." : "Place Pre-Order"}
                 </Button>
               </CardFooter>
             </Card>
