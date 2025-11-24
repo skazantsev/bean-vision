@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import { useCart } from "@/contexts/CartContext";
 import { useStock } from "@/contexts/StockContext";
+import { useAuth } from "@/contexts/AuthContext";
+import { useNavigate } from "react-router-dom";
 import { coffeeMenu } from "@/data/coffeeMenu";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -14,7 +16,15 @@ import { Package, Coffee, TrendingDown, AlertTriangle } from "lucide-react";
 const StockManagement = () => {
   const { getItemCount } = useCart();
   const { stock, updateStock, getTotalRoasted } = useStock();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [editingStock, setEditingStock] = useState<{ [key: string]: { roasted: string; unroasted: string } }>({});
+
+  useEffect(() => {
+    if (!user) {
+      navigate("/signin");
+    }
+  }, [user, navigate]);
 
   const currentStock = stock[0]; // Using first stock item for simplicity
   const totalRoasted = getTotalRoasted();

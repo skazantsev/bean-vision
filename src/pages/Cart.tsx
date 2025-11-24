@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import { useCart } from "@/contexts/CartContext";
@@ -20,13 +20,13 @@ const Cart = () => {
   const [pickupTime, setPickupTime] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handlePlaceOrder = async () => {
+  useEffect(() => {
     if (!user) {
-      toast.error("Please sign in to place an order");
       navigate("/signin");
-      return;
     }
-    
+  }, [user, navigate]);
+
+  const handlePlaceOrder = async () => {
     if (!customerName.trim()) {
       toast.error("Please enter your name");
       return;
