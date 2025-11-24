@@ -12,15 +12,15 @@ import { Coffee } from "lucide-react";
 
 const Menu = () => {
   const { addToCart, getItemCount } = useCart();
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   useEffect(() => {
-    if (!user) {
+    if (!loading && !user) {
       navigate("/signin");
     }
-  }, [user, navigate]);
+  }, [user, loading, navigate]);
 
   const categories = [
     { value: "all", label: "All" },

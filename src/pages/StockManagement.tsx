@@ -16,15 +16,15 @@ import { Package, Coffee, TrendingDown, AlertTriangle } from "lucide-react";
 const StockManagement = () => {
   const { getItemCount } = useCart();
   const { stock, updateStock, getTotalRoasted } = useStock();
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [editingStock, setEditingStock] = useState<{ [key: string]: { roasted: string; unroasted: string } }>({});
 
   useEffect(() => {
-    if (!user) {
+    if (!loading && !user) {
       navigate("/signin");
     }
-  }, [user, navigate]);
+  }, [user, loading, navigate]);
 
   const currentStock = stock[0]; // Using first stock item for simplicity
   const totalRoasted = getTotalRoasted();

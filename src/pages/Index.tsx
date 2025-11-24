@@ -10,14 +10,14 @@ import heroImage from "@/assets/coffee-hero.jpg";
 
 const Index = () => {
   const { getItemCount } = useCart();
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!user) {
+    if (!loading && !user) {
       navigate("/signin");
     }
-  }, [user, navigate]);
+  }, [user, loading, navigate]);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">

@@ -31,16 +31,18 @@ const getStatusColor = (status: string) => {
 
 const Orders = () => {
   const { getItemCount } = useCart();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!user) {
+    if (!authLoading && !user) {
       navigate("/signin");
       return;
     }
+
+    if (!user) return;
 
     const fetchOrders = async () => {
       const { data, error } = await supabase

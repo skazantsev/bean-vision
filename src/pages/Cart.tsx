@@ -14,17 +14,17 @@ import { useAuth } from "@/contexts/AuthContext";
 
 const Cart = () => {
   const { cart, removeFromCart, updateQuantity, clearCart, getTotalPrice, getItemCount } = useCart();
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [customerName, setCustomerName] = useState("");
   const [pickupTime, setPickupTime] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    if (!user) {
+    if (!loading && !user) {
       navigate("/signin");
     }
-  }, [user, navigate]);
+  }, [user, loading, navigate]);
 
   const handlePlaceOrder = async () => {
     if (!customerName.trim()) {
