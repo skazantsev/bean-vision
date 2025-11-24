@@ -10,15 +10,23 @@ import { Separator } from "@/components/ui/separator";
 import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Cart = () => {
   const { cart, removeFromCart, updateQuantity, clearCart, getTotalPrice, getItemCount } = useCart();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [customerName, setCustomerName] = useState("");
   const [pickupTime, setPickupTime] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handlePlaceOrder = async () => {
+    if (!user) {
+      toast.error("Please sign in to place an order");
+      navigate("/signin");
+      return;
+    }
+    
     if (!customerName.trim()) {
       toast.error("Please enter your name");
       return;
@@ -33,6 +41,7 @@ const Cart = () => {
     const { data, error } = await supabase
       .from("orders")
       .insert({
+        user_id: user.id,
         customer_name: customerName,
         pickup_time: pickupTime,
         total_price: getTotalPrice(),

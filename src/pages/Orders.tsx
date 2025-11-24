@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Clock, ShoppingBag } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart } from "@/contexts/CartContext";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface Order {
   id: string;
@@ -18,14 +19,22 @@ interface Order {
 
 const Orders = () => {
   const { getItemCount } = useCart();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!user) {
+      navigate("/signin");
+      return;
+    }
+
     const fetchOrders = async () => {
       const { data, error } = await supabase
         .from("orders")
         .select("*")
+        .eq("user_id", user.id)
         .order("created_at", { ascending: false });
 
       if (!error && data) {
@@ -35,7 +44,7 @@ const Orders = () => {
     };
 
     fetchOrders();
-  }, []);
+  }, [user, navigate]);
 
   if (loading) {
     return (

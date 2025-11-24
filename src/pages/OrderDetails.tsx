@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import { CheckCircle, Clock, Coffee } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart } from "@/contexts/CartContext";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface Order {
   id: string;
@@ -20,15 +21,23 @@ interface Order {
 const OrderDetails = () => {
   const { orderId } = useParams();
   const { getItemCount } = useCart();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!user) {
+      navigate("/signin");
+      return;
+    }
+
     const fetchOrder = async () => {
       const { data, error } = await supabase
         .from("orders")
         .select("*")
         .eq("id", orderId)
+        .eq("user_id", user.id)
         .single();
 
       if (!error && data) {
@@ -38,7 +47,7 @@ const OrderDetails = () => {
     };
 
     fetchOrder();
-  }, [orderId]);
+  }, [orderId, user, navigate]);
 
   if (loading) {
     return (

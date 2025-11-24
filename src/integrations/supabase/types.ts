@@ -17,6 +17,7 @@ export type Database = {
       orders: {
         Row: {
           id: string
+          user_id: string
           customer_name: string
           pickup_time: string
           total_price: number
@@ -25,6 +26,7 @@ export type Database = {
         }
         Insert: {
           id?: string
+          user_id: string
           customer_name: string
           pickup_time: string
           total_price: number
@@ -33,6 +35,7 @@ export type Database = {
         }
         Update: {
           id?: string
+          user_id?: string
           customer_name?: string
           pickup_time?: string
           total_price?: number
