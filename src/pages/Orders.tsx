@@ -14,8 +14,20 @@ interface Order {
   pickup_time: string;
   total_price: number;
   items: Array<{ name: string; quantity: number }>;
+  status: string;
   created_at: string;
 }
+
+const getStatusColor = (status: string) => {
+  switch (status) {
+    case "pending": return "bg-yellow-500";
+    case "preparing": return "bg-blue-500";
+    case "ready": return "bg-green-500";
+    case "completed": return "bg-gray-500";
+    case "cancelled": return "bg-red-500";
+    default: return "bg-gray-500";
+  }
+};
 
 const Orders = () => {
   const { getItemCount } = useCart();
@@ -81,6 +93,11 @@ const Orders = () => {
                     <span className="truncate">{order.customer_name}</span>
                     <span className="text-lg text-primary">${order.total_price.toFixed(2)}</span>
                   </CardTitle>
+                  <div className="mt-2">
+                    <span className={`inline-block rounded-full px-3 py-1 text-xs font-semibold text-white ${getStatusColor(order.status)}`}>
+                      {order.status.toUpperCase()}
+                    </span>
+                  </div>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">

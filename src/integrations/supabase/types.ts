@@ -22,6 +22,7 @@ export type Database = {
           pickup_time: string
           total_price: number
           items: Json
+          status: string
           created_at: string
         }
         Insert: {
@@ -31,6 +32,7 @@ export type Database = {
           pickup_time: string
           total_price: number
           items: Json
+          status?: string
           created_at?: string
         }
         Update: {
@@ -40,6 +42,7 @@ export type Database = {
           pickup_time?: string
           total_price?: number
           items?: Json
+          status?: string
           created_at?: string
         }
       }

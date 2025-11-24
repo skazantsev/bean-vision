@@ -15,8 +15,20 @@ interface Order {
   pickup_time: string;
   total_price: number;
   items: Array<{ id: string; name: string; price: number; quantity: number }>;
+  status: string;
   created_at: string;
 }
+
+const getStatusColor = (status: string) => {
+  switch (status) {
+    case "pending": return "bg-yellow-500";
+    case "preparing": return "bg-blue-500";
+    case "ready": return "bg-green-500";
+    case "completed": return "bg-gray-500";
+    case "cancelled": return "bg-red-500";
+    default: return "bg-gray-500";
+  }
+};
 
 const OrderDetails = () => {
   const { orderId } = useParams();
@@ -84,6 +96,11 @@ const OrderDetails = () => {
             <CheckCircle className="mx-auto mb-4 h-16 w-16 text-green-500" />
             <h1 className="mb-2 text-4xl font-bold text-foreground">Order Confirmed!</h1>
             <p className="text-lg text-muted-foreground">Your pre-order has been placed successfully</p>
+            <div className="mt-4">
+              <span className={`inline-block rounded-full px-4 py-2 text-sm font-semibold text-white ${getStatusColor(order.status)}`}>
+                {order.status.toUpperCase()}
+              </span>
+            </div>
           </div>
 
           <Card className="mb-6">
