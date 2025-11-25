@@ -38,6 +38,21 @@ const OrderDetails = () => {
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const fetchOrder = async () => {
+    if (!user) return;
+    const { data, error } = await supabase
+      .from("orders")
+      .select("*")
+      .eq("id", orderId)
+      .eq("user_id", user.id)
+      .single();
+
+    if (!error && data) {
+      setOrder(data as Order);
+    }
+    setLoading(false);
+  };
+
   useEffect(() => {
     if (!authLoading && !user) {
       navigate("/signin");
@@ -46,22 +61,12 @@ const OrderDetails = () => {
 
     if (!user) return;
 
-    const fetchOrder = async () => {
-      const { data, error } = await supabase
-        .from("orders")
-        .select("*")
-        .eq("id", orderId)
-        .eq("user_id", user.id)
-        .single();
-
-      if (!error && data) {
-        setOrder(data as Order);
-      }
-      setLoading(false);
-    };
-
     fetchOrder();
-  }, [orderId, user, navigate]);
+
+    const interval = setInterval(fetchOrder, 3000);
+
+    return () => clearInterval(interval);
+  }, [orderId, user, authLoading, navigate]);
 
   if (loading) {
     return (

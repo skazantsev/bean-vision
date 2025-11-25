@@ -57,10 +57,14 @@ const Cart = () => {
     
     setIsSubmitting(false);
     
-    if (error) {
+    if (error || !data) {
       toast.error("Failed to place order. Please try again.");
       return;
     }
+
+    console.log(data);
+    
+    supabase.functions.invoke('process-order', { body: { orderId: data.id } });
     
     clearCart();
     navigate(`/order/${data.id}`);
