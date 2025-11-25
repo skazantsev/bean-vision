@@ -1,54 +1,75 @@
-# Welcome to your Coffee management app
+# ☕ Coffee Order App
 
+A modern coffee ordering application for browsing the menu, customizing your order, and checking out with ease.
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- **Menu Browsing** — Browse coffee drinks by category (espresso, latte, cappuccino, iced, specialty)
+- **Shopping Cart** — Add items, adjust quantities, and checkout
+- **Order Management** — View order history and track order details
+- **Authentication** — User sign-up and sign-in via Supabase
 
-**Use your preferred IDE**
+## Tech Stack
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- **Frontend:** React 18, TypeScript, Vite
+- **Styling:** Tailwind CSS, shadcn/ui, Radix UI
+- **State:** React Context, TanStack Query
+- **Backend:** Supabase (Auth, Database)
+- **Routing:** React Router v6
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Getting Started
 
-Follow these steps:
+### Prerequisites
+
+- Node.js LTS
+- npm or bun
+
+### Installation
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
+# Clone the repository
 git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
 cd <YOUR_PROJECT_NAME>
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Install dependencies
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+# Set up environment variables
+cp .env.example .env
+# Add your Supabase credentials to .env
 ```
 
-**Edit a file directly in GitHub**
+### Development
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+npm run dev      # Start dev server
+npm run build    # Production build
+npm run preview  # Preview production build
+npm run lint     # Run ESLint
+```
 
-**Use GitHub Codespaces**
+## Project Structure
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```
+src/
+├── components/    # Reusable UI components
+├── contexts/      # React Context providers (Auth, Cart, Stock)
+├── data/          # Static data (coffee menu)
+├── hooks/         # Custom React hooks
+├── pages/         # Route pages
+├── types/         # TypeScript types
+└── integrations/  # Supabase client setup
+```
 
-## What technologies are used for this project?
+## Routes
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-
+| Path | Description |
+|------|-------------|
+| `/` | Home page |
+| `/menu` | Coffee menu |
+| `/cart` | Shopping cart |
+| `/orders` | Order history |
+| `/order/:id` | Order details |
+| `/stock` | Stock management |
+| `/signin` | Sign in |
+| `/signup` | Sign up |
